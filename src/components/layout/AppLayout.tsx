@@ -29,7 +29,7 @@ export function AppLayout() {
   const title = PAGE_TITLES[location.pathname] ?? "KnowFlow AI";
 
   return (
-    <div className="min-h-screen bg-[#f9fafb]">
+    <div className="min-h-screen bg-[var(--canvas)]">
       <Sidebar
         collapsed={collapsed}
         mobileOpen={mobileOpen}

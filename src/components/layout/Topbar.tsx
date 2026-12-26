@@ -1,3 +1,4 @@
+import { ThemeToggle } from "../common/ThemeToggle";
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Menu, Settings, Search, LogOut, ChevronDown } from "lucide-react";
@@ -52,7 +53,7 @@ export function Topbar({
       >
         <Menu size={20} />
       </button>
-      <h2 className="font-semibold text-sm">{title}</h2>
+      <h2 className="min-w-0 truncate font-semibold text-sm">{title}</h2>
       <form
         className="ml-auto hidden items-center gap-2 sm:flex"
         onSubmit={(e) => {
@@ -69,10 +70,13 @@ export function Topbar({
           placeholder="Search documents…"
         />
       </form>
+      <div className="ml-auto flex shrink-0 sm:ml-0">
+        <ThemeToggle />
+      </div>
       <Link
         to="/settings"
         aria-label="Workspace settings"
-        className="icon-button ml-auto sm:ml-0"
+        className="icon-button"
       >
         <Settings size={19} />
       </Link>

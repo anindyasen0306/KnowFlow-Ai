@@ -1,3 +1,4 @@
+import { ThemeToggle } from "../components/common/ThemeToggle";
 import { Navigate } from "react-router-dom";
 
 import { useEffect, useState } from "react";
@@ -258,7 +259,7 @@ export function Auth() {
   const inputClass =
     "w-full rounded-lg border border-gray-200 bg-white " +
     "py-3 pl-11 pr-4 text-sm outline-none transition-colors " +
-    "focus:border-[#008563] focus:ring-2 " +
+    "focus:border-[var(--accent)] focus:ring-2 " +
     "focus:ring-emerald-100 disabled:bg-gray-50";
 
   const buttonClass =
@@ -270,9 +271,9 @@ export function Auth() {
 
   if (checkingSession) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F9FAFB]">
-        <div className="flex items-center gap-3 text-[#44475B]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#008563]" />
+      <main className="flex min-h-screen items-center justify-center bg-[var(--canvas)]">
+        <div className="flex items-center gap-3 text-[var(--body-text)]">
+          <Loader2 className="h-5 w-5 animate-spin text-[var(--accent)]" />
           Checking your session...
         </div>
       </main>
@@ -280,15 +281,18 @@ export function Auth() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F9FAFB] px-5 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--canvas)] px-5 pt-20 pb-10">
+      <div className="absolute top-4 right-4 sm:right-6">
+        <ThemeToggle />
+      </div>
       <section className="w-full max-w-md">
         <div className="mb-8 flex items-center justify-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#008563] text-white">
             <Workflow size={23} />
           </div>
 
-          <span className="text-2xl font-bold text-[#303342]">
-            KnowFlow <span className="text-[#008563]">AI</span>
+          <span className="text-2xl font-bold text-[var(--heading)]">
+            KnowFlow <span className="text-[var(--accent)]">AI</span>
           </span>
         </div>
 
@@ -312,9 +316,11 @@ export function Auth() {
           )}
 
           <div className="mb-7">
-            <h1 className="text-2xl font-bold text-[#303342]">{title}</h1>
+            <h1 className="text-2xl font-bold text-[var(--heading)]">
+              {title}
+            </h1>
 
-            <p className="mt-2 text-sm leading-relaxed text-[#7C7E8C]">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
               {description}
             </p>
           </div>
@@ -324,7 +330,7 @@ export function Auth() {
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-2 block text-sm font-medium text-[#44475B]"
+                  className="mb-2 block text-sm font-medium text-[var(--body-text)]"
                 >
                   Full name
                 </label>
@@ -353,7 +359,7 @@ export function Auth() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm font-medium text-[#44475B]"
+                className="mb-2 block text-sm font-medium text-[var(--body-text)]"
               >
                 Email address
               </label>
@@ -382,7 +388,7 @@ export function Auth() {
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-2 block text-sm font-medium text-[#44475B]"
+                  className="mb-2 block text-sm font-medium text-[var(--body-text)]"
                 >
                   Password
                 </label>
@@ -421,7 +427,7 @@ export function Auth() {
                 </div>
 
                 {mode === "signup" && (
-                  <p className="mt-2 text-xs text-[#7C7E8C]">
+                  <p className="mt-2 text-xs text-[var(--muted)]">
                     Use at least 8 characters.
                   </p>
                 )}
@@ -430,7 +436,7 @@ export function Auth() {
               <div>
                 <label
                   htmlFor="otp"
-                  className="mb-2 block text-sm font-medium text-[#44475B]"
+                  className="mb-2 block text-sm font-medium text-[var(--body-text)]"
                 >
                   Verification code
                 </label>
@@ -448,7 +454,7 @@ export function Auth() {
                   placeholder="000000"
                   disabled={loading}
                   required
-                  className="w-full rounded-lg border border-gray-200 px-4 py-4 text-center text-xl tracking-[0.4em] outline-none focus:border-[#008563]"
+                  className="w-full rounded-lg border border-gray-200 px-4 py-4 text-center text-xl tracking-[0.4em] outline-none focus:border-[var(--accent)]"
                 />
               </div>
             )}
@@ -476,13 +482,13 @@ export function Auth() {
           <div className="mt-6 space-y-4 text-center text-sm">
             {mode === "login" ? (
               <>
-                <p className="text-[#7C7E8C]">
+                <p className="text-[var(--muted)]">
                   Don't have an account?{" "}
                   <button
                     type="button"
                     disabled={loading}
                     onClick={() => changeMode("signup")}
-                    className="font-semibold text-[#008563]"
+                    className="font-semibold text-[var(--accent)]"
                   >
                     Sign up
                   </button>
@@ -492,7 +498,7 @@ export function Auth() {
                   type="button"
                   disabled={loading}
                   onClick={() => changeMode("verify")}
-                  className="text-[#008563]"
+                  className="text-[var(--accent)]"
                 >
                   Verify your email
                 </button>
@@ -502,7 +508,7 @@ export function Auth() {
                 type="button"
                 disabled={loading}
                 onClick={() => changeMode("login")}
-                className="font-medium text-[#008563]"
+                className="font-medium text-[var(--accent)]"
               >
                 Back to sign in
               </button>
@@ -513,7 +519,7 @@ export function Auth() {
                 type="button"
                 disabled={loading || !email.trim()}
                 onClick={() => void resendCode()}
-                className="block w-full font-medium text-[#008563] disabled:opacity-50"
+                className="block w-full font-medium text-[var(--accent)] disabled:opacity-50"
               >
                 Resend verification code
               </button>
@@ -521,7 +527,7 @@ export function Auth() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-[#7C7E8C]">
+        <p className="mt-6 text-center text-xs text-[var(--muted)]">
           KnowFlow AI · Document Intelligence Platform
         </p>
       </section>
