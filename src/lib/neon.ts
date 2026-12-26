@@ -1,6 +1,8 @@
 import { createAuthClient } from "@neon/auth";
 
-const authUrl = import.meta.env.VITE_NEON_AUTH_URL;
+const authUrl = import.meta.env.PROD
+  ? new URL("/api/neon", window.location.origin).href
+  : import.meta.env.VITE_NEON_AUTH_URL;
 
 if (!authUrl) {
   throw new Error("Neon Auth URL is not configured.");
