@@ -175,6 +175,20 @@ def vector(value):
     return "[" + ",".join(map(str, value)) + "]"
 
 
+@app.get("/public/auth-config")
+def public_auth_config():
+    """Only the public Neon browser endpoint, with no credentials or query."""
+    import re
+
+    base = os.getenv("NEON_AUTH_URL", "").strip().rstrip("/")
+    if not re.fullmatch(
+        r"https://[a-z0-9-]+\.neonauth\.[a-z0-9.-]+\.neon\.tech/[A-Za-z0-9_-]+/auth",
+        base,
+    ):
+        raise HTTPException(503, "Public authentication endpoint unavailable")
+    return {"authUrl": base}
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
